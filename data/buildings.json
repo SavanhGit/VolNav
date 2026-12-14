@@ -1,5 +1,80 @@
 [
   {
+    "id": "arb",
+    "name": "Academic Resource Building (formerly Nursing Education Building)",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/arb/",
+    "rooms": {
+      "114": "https://classrooms.utk.edu/arb/arb-114/",
+      "223": "https://classrooms.utk.edu/arb/arb-223/",
+      "302": "https://classrooms.utk.edu/arb/arb-302/",
+      "400": "https://classrooms.utk.edu/arb/arb-400/",
+      "405": "https://classrooms.utk.edu/arb/arb-405/",
+      "413": "https://classrooms.utk.edu/arb/arb-413/"
+    }
+  },
+  {
+    "id": "anr",
+    "name": "Agriculture and Natural Resources Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/anr/",
+    "rooms": {
+      "101A": "https://classrooms.utk.edu/anr/anr-101a/",
+      "101B": "https://classrooms.utk.edu/anr/anr-101b/",
+      "102": "https://classrooms.utk.edu/anr/anr-102/",
+      "103": "https://classrooms.utk.edu/anr/anr-103/",
+      "123": "https://classrooms.utk.edu/anr/anr-123/",
+      "124": "https://classrooms.utk.edu/anr/anr-124/",
+      "129": "https://classrooms.utk.edu/anr/anr-129/",
+      "134": "https://classrooms.utk.edu/anr/anr-134/",
+      "135": "https://classrooms.utk.edu/anr/anr-135/",
+      "219": "https://classrooms.utk.edu/anr/anr-219/",
+      "321": "https://classrooms.utk.edu/anr/anr-321/",
+      "422": "https://classrooms.utk.edu/anr/anr-422/",
+      "424": "https://classrooms.utk.edu/anr/agriculture-and-natural-resources-building-424-departmentally-owned-classroom/",
+      "G006": "https://classrooms.utk.edu/anr/anr-g006/",
+      "G028": "https://classrooms.utk.edu/anr/anr-g028/"
+    }
+  },
+  {
+    "id": "alumni-memorial",
+    "name": "Alumni Memorial Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/alumni-memorial/",
+    "rooms": {
+      "158": "https://classrooms.utk.edu/alumni-memorial/alumni-memorial-158/",
+      "210": "https://classrooms.utk.edu/alumni-memorial/alumni-memorial-210/",
+      "212": "https://classrooms.utk.edu/alumni-memorial/alumni-memorial-212/",
+      "27": "https://classrooms.utk.edu/alumni-memorial/alumni-memorial-27/",
+      "32": "https://classrooms.utk.edu/alumni-memorial/alumni-memorial-32/",
+      "33": "https://classrooms.utk.edu/alumni-memorial/alumni-memorial-33/",
+      "204A": "https://classrooms.utk.edu/alumni-memorial/alumni-memorial-aud-204a/"
+    }
+  },
+  {
+    "id": "art-and-architecture",
+    "name": "Art and Architecture Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/art-and-architecture/",
+    "rooms": {
+      "109": "https://classrooms.utk.edu/art-and-architecture/art-and-architecture-109/",
+      "111": "https://classrooms.utk.edu/art-and-architecture/art-and-architecture-111/",
+      "113": "https://classrooms.utk.edu/art-and-architecture/art-and-architecture-113/",
+      "325": "https://classrooms.utk.edu/art-and-architecture/art-and-architecture-325/"
+    }
+  },
+  {
+    "id": "austin-peay",
+    "name": "Austin Peay Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/austin-peay/",
+    "rooms": {
+      "203": "https://classrooms.utk.edu/austin-peay/austin-peay-203/",
+      "308": "https://classrooms.utk.edu/austin-peay/austin-peay-308/",
+      "411": "https://classrooms.utk.edu/austin-peay/austin-peay-411/"
+    }
+  },
+  {
     "id": "ayres-hall",
     "name": "Ayres Hall",
     "aliases": [
@@ -20,6 +95,177 @@
       "405": "https://classrooms.utk.edu/ayres-hall/ayres-hall-405/",
       "G003": "https://classrooms.utk.edu/ayres-hall/ayres-hall-g3/",
       "G004": "https://classrooms.utk.edu/ayres-hall/ayres-hall-g4/"
+    }
+  },
+  {
+    "id": "bailey-education-complex",
+    "name": "Bailey Education Complex",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/bailey-education-complex/",
+    "rooms": {
+      "116": "https://classrooms.utk.edu/bailey-education-complex/bailey-116/",
+      "118": "https://classrooms.utk.edu/bailey-education-complex/bailey-118/",
+      "202": "https://classrooms.utk.edu/bailey-education-complex/bailey-202/",
+      "203": "https://classrooms.utk.edu/bailey-education-complex/bailey-203/",
+      "238": "https://classrooms.utk.edu/bailey-education-complex/bailey-238/",
+      "242": "https://classrooms.utk.edu/bailey-education-complex/bailey-242/",
+      "301A": "https://classrooms.utk.edu/bailey-education-complex/bailey-301/",
+      "327": "https://classrooms.utk.edu/bailey-education-complex/bailey-327/",
+      "328": "https://classrooms.utk.edu/bailey-education-complex/bailey-328/",
+      "424": "https://classrooms.utk.edu/bailey-education-complex/bailey-424/",
+      "425": "https://classrooms.utk.edu/bailey-education-complex/bailey-425/",
+      "428": "https://classrooms.utk.edu/bailey-education-complex/bailey-428/",
+      "501": "https://classrooms.utk.edu/bailey-education-complex/bailey-501/"
+    }
+  },
+  {
+    "id": "biosystems-engineering",
+    "name": "BioSystems Engineering and Environmental Sciences",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/biosystems-engineering/",
+    "rooms": {
+      "266": "https://classrooms.utk.edu/biosystems-engineering/biosystems-engineering-and-environmental-sciences-266/",
+      "268": "https://classrooms.utk.edu/biosystems-engineering/biosystems-engineering-and-environmental-sciences-268/",
+      "276": "https://classrooms.utk.edu/biosystems-engineering/biosystems-engineering-and-environmental-sciences-276/"
+    }
+  },
+  {
+    "id": "blount-hall",
+    "name": "Blount Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/blount-hall/",
+    "rooms": {
+      "A004": "https://classrooms.utk.edu/blount-hall/blount-hall-a004/"
+    }
+  },
+  {
+    "id": "brehm",
+    "name": "Brehm Animal Science",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/brehm/",
+    "rooms": {
+      "130": "https://classrooms.utk.edu/brehm/brehm-animal-science-130/",
+      "134": "https://classrooms.utk.edu/brehm/brehm-animal-science-134/",
+      "135": "https://classrooms.utk.edu/brehm/brehm-animal-science-135/",
+      "136": "https://classrooms.utk.edu/brehm/brehm-animal-science-136/",
+      "142": "https://classrooms.utk.edu/brehm/brehm-animal-science-142/",
+      "263": "https://classrooms.utk.edu/brehm/brehm-animal-science-263/",
+      "265": "https://classrooms.utk.edu/brehm/brehm-animal-science-265/"
+    }
+  },
+  {
+    "id": "buehler-hall",
+    "name": "Buehler Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/buehler-hall/",
+    "rooms": {
+      "300": "https://classrooms.utk.edu/buehler-hall/buehler-300/",
+      "334": "https://classrooms.utk.edu/buehler-hall/buehler-334/",
+      "412": "https://classrooms.utk.edu/buehler-hall/buehler-412/",
+      "415": "https://classrooms.utk.edu/buehler-hall/buehler-415/"
+    }
+  },
+  {
+    "id": "burchfiel",
+    "name": "Burchfiel Geography Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/burchfiel/",
+    "rooms": {
+      "101": "https://classrooms.utk.edu/burchfiel/burchfiel-101/",
+      "301": "https://classrooms.utk.edu/burchfiel/burchfiel-301/"
+    }
+  },
+  {
+    "id": "claxton",
+    "name": "Claxton Education Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/claxton/",
+    "rooms": {
+      "205": "https://classrooms.utk.edu/claxton/claxton-205/",
+      "206": "https://classrooms.utk.edu/claxton/claxton-206/",
+      "209": "https://classrooms.utk.edu/claxton/claxton-209/",
+      "210": "https://classrooms.utk.edu/claxton/claxton-210/",
+      "211": "https://classrooms.utk.edu/claxton/claxton-211/",
+      "233": "https://classrooms.utk.edu/claxton/claxton-233/"
+    }
+  },
+  {
+    "id": "communications",
+    "name": "Communications",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/communications/",
+    "rooms": {
+      "207": "https://classrooms.utk.edu/communications/communications-207/",
+      "208": "https://classrooms.utk.edu/communications/communications-208/",
+      "314": "https://classrooms.utk.edu/communications/communications-314/",
+      "317": "https://classrooms.utk.edu/communications/communications-317/"
+    }
+  },
+  {
+    "id": "dabney-hall",
+    "name": "Dabney Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/dabney-hall/",
+    "rooms": {
+      "472": "https://classrooms.utk.edu/dabney-hall/buehler-472/",
+      "475": "https://classrooms.utk.edu/dabney-hall/buehler-475/",
+      "476": "https://classrooms.utk.edu/dabney-hall/buehler-476/",
+      "488": "https://classrooms.utk.edu/dabney-hall/buehler-488/",
+      "555": "https://classrooms.utk.edu/dabney-hall/buehler-555/"
+    }
+  },
+  {
+    "id": "dougherty",
+    "name": "Dougherty Engineering",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/dougherty/",
+    "rooms": {
+      "416": "https://classrooms.utk.edu/dougherty/dougherty-engineering-416/",
+      "429": "https://classrooms.utk.edu/dougherty/dougherty-engineering-429/",
+      "501": "https://classrooms.utk.edu/dougherty/dougherty-engineering-501/",
+      "517": "https://classrooms.utk.edu/dougherty/dougherty-engineering-517/"
+    }
+  },
+  {
+    "id": "ferris",
+    "name": "Ferris Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/ferris/",
+    "rooms": {
+      "501": "https://classrooms.utk.edu/ferris/ferris-501/",
+      "502": "https://classrooms.utk.edu/ferris/ferris-502/",
+      "510": "https://classrooms.utk.edu/ferris/ferris-510/",
+      "511": "https://classrooms.utk.edu/ferris/ferris-511/"
+    }
+  },
+  {
+    "id": "food-safety",
+    "name": "Food Safety and Processing Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/food-safety/",
+    "rooms": {
+      "126": "https://classrooms.utk.edu/food-safety/food-safety-126/"
+    }
+  },
+  {
+    "id": "food-science",
+    "name": "Food Science Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/food-science/",
+    "rooms": {
+      "115": "https://classrooms.utk.edu/food-science/food-science-115/"
+    }
+  },
+  {
+    "id": "geier-hall",
+    "name": "Geier Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/geier-hall/",
+    "rooms": {
+      "G024": "https://classrooms.utk.edu/geier-hall/geier-hall-g024-and-g206-combined-department-classroom/",
+      "G026": "https://classrooms.utk.edu/geier-hall/geier-hall-g024-and-g206-combined-department-classroom/",
+      "G033": "https://classrooms.utk.edu/geier-hall/geier-hall-g033-and-g034-combined-department-classroomgeier-hall-g/",
+      "G034": "https://classrooms.utk.edu/geier-hall/geier-hall-g033-and-g034-combined-department-classroomgeier-hall-g/"
     }
   },
   {
@@ -59,6 +305,80 @@
       "534": "https://classrooms.utk.edu/haslam/haslam-business-534/",
       "602": "https://classrooms.utk.edu/haslam/haslam-business-building-602/",
       "634": "https://classrooms.utk.edu/haslam/haslam-business-building-634/"
+    }
+  },
+  {
+    "id": "haslam-music",
+    "name": "Haslam Music Center",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/haslam-music/",
+    "rooms": {
+      "012": "https://classrooms.utk.edu/haslam-music/haslam-music-012/",
+      "07": "https://classrooms.utk.edu/haslam-music/haslam-music-7/",
+      "09": "https://classrooms.utk.edu/haslam-music/haslam-music-9/",
+      "10": "https://classrooms.utk.edu/haslam-music/haslam-music-10/",
+      "18": "https://classrooms.utk.edu/haslam-music/haslam-music-18/",
+      "22": "https://classrooms.utk.edu/haslam-music/haslam-music-22/",
+      "25": "https://classrooms.utk.edu/haslam-music/haslam-music-25/",
+      "68": "https://classrooms.utk.edu/haslam-music/haslam-music-68/"
+    }
+  },
+  {
+    "id": "hper",
+    "name": "Health, Physical Education, and Recreation",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/hper/",
+    "rooms": {
+      "031A": "https://classrooms.utk.edu/hper/health-physical-education-and-recreation-31a/",
+      "031B": "https://classrooms.utk.edu/hper/health-physical-education-and-recreation-31b/",
+      "232": "https://classrooms.utk.edu/hper/health-physical-education-and-recreation-232/",
+      "235": "https://classrooms.utk.edu/hper/health-physical-education-and-recreation-235/",
+      "239": "https://classrooms.utk.edu/hper/health-physical-education-and-recreation-239/",
+      "243": "https://classrooms.utk.edu/hper/health-physical-education-and-recreation-243/",
+      "318": "https://classrooms.utk.edu/hper/health-physical-education-and-recreation-318/",
+      "393": "https://classrooms.utk.edu/hper/hpr-393/"
+    }
+  },
+  {
+    "id": "hodges",
+    "name": "Hodges Library",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/hodges/",
+    "rooms": {
+      "101": "https://classrooms.utk.edu/hodges/hodges-101/",
+      "127": "https://classrooms.utk.edu/hodges/hodges-127-departmental-classroom/",
+      "128": "https://classrooms.utk.edu/hodges/hodges-128-departmental-classroom/",
+      "129": "https://classrooms.utk.edu/hodges/hodges-129-departmental-classroom/",
+      "212": "https://classrooms.utk.edu/hodges/hodges-library-212-departmental-classroom/",
+      "213": "https://classrooms.utk.edu/hodges/hodges-213-departmental-classroom/",
+      "220A": "https://classrooms.utk.edu/hodges/hodges-220a-assistive-technology-and-services/",
+      "220C": "https://classrooms.utk.edu/hodges/hodges-220c/",
+      "220E": "https://classrooms.utk.edu/hodges/hodges-220e/",
+      "253": "https://classrooms.utk.edu/hodges/hodges-253-experience-point-lab/"
+    }
+  },
+  {
+    "id": "hoskins-library",
+    "name": "Hoskins Library",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/hoskins-library/",
+    "rooms": {
+      "114": "https://classrooms.utk.edu/hoskins-library/hoskins-library-114/",
+      "190": "https://classrooms.utk.edu/hoskins-library/hoskins-library-190/"
+    }
+  },
+  {
+    "id": "howard-baker-school",
+    "name": "Howard Baker School",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/howard-baker-school/",
+    "rooms": {
+      "118": "https://classrooms.utk.edu/howard-baker-school/hbs-118/",
+      "204": "https://classrooms.utk.edu/howard-baker-school/howard-baker-204/",
+      "205": "https://classrooms.utk.edu/howard-baker-school/howard-baker-205/",
+      "207": "https://classrooms.utk.edu/howard-baker-school/howard-baker-school-207-departmentally-owned-classroom/",
+      "231": "https://classrooms.utk.edu/howard-baker-school/hbs-231/",
+      "236": "https://classrooms.utk.edu/howard-baker-school/hbs-236/"
     }
   },
   {
@@ -120,6 +440,302 @@
       "71A": "https://classrooms.utk.edu/humanities/humanities-71a/",
       "71B": "https://classrooms.utk.edu/humanities/humanities-71b/",
       "71C": "https://classrooms.utk.edu/humanities/humanities-71c/"
+    }
+  },
+  {
+    "id": "iamm",
+    "name": "IAMM Institute for Advanced Materials & Manufacturing",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/iamm/",
+    "rooms": {
+      "145": "https://classrooms.utk.edu/iamm/iamm-145/",
+      "147": "https://classrooms.utk.edu/iamm/iamm-147/"
+    }
+  },
+  {
+    "id": "jessie-harris",
+    "name": "Jessie Harris Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/jessie-harris/",
+    "rooms": {
+      "104": "https://classrooms.utk.edu/jessie-harris/jessie-harris-104/",
+      "114": "https://classrooms.utk.edu/jessie-harris/jessie-harris-114/",
+      "228": "https://classrooms.utk.edu/jessie-harris/jessie-harris-228/",
+      "243": "https://classrooms.utk.edu/jessie-harris/jessie-harris-243/",
+      "244": "https://classrooms.utk.edu/jessie-harris/jessie-harris-244/",
+      "308": "https://classrooms.utk.edu/jessie-harris/jessie-harris-308/",
+      "413": "https://classrooms.utk.edu/jessie-harris/jessie-harris-413/",
+      "414": "https://classrooms.utk.edu/jessie-harris/jessie-harris-414/",
+      "424": "https://classrooms.utk.edu/jessie-harris/jessie-harris-424/",
+      "425": "https://classrooms.utk.edu/jessie-harris/jessie-harris-425/"
+    }
+  },
+  {
+    "id": "law",
+    "name": "Law Complex George Taylor Wing",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/law/",
+    "rooms": {
+      "12A": "https://classrooms.utk.edu/law/law-12a/",
+      "12B": "https://classrooms.utk.edu/law/law-12b/",
+      "132": "https://classrooms.utk.edu/law/law-132/",
+      "135": "https://classrooms.utk.edu/law/law-135/",
+      "136": "https://classrooms.utk.edu/law/law-136/",
+      "237": "https://classrooms.utk.edu/law/law-237/",
+      "241": "https://classrooms.utk.edu/law/law-241/",
+      "242": "https://classrooms.utk.edu/law/law-242/",
+      "337E": "https://classrooms.utk.edu/law/law-337e/",
+      "338": "https://classrooms.utk.edu/law/law-338/",
+      "339": "https://classrooms.utk.edu/law/law-339/",
+      "341": "https://classrooms.utk.edu/law/law-341/",
+      "342": "https://classrooms.utk.edu/law/law-342/"
+    }
+  },
+  {
+    "id": "mcclung-museum",
+    "name": "McClung Museum",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/mcclung-museum/",
+    "rooms": {
+      "53": "https://classrooms.utk.edu/mcclung-museum/mcclung-museum-53/",
+      "63": "https://classrooms.utk.edu/mcclung-museum/mcclung-museum-63/"
+    }
+  },
+  {
+    "id": "mcclung-tower",
+    "name": "McClung Tower",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/mcclung-tower/",
+    "rooms": {
+      "201": "https://classrooms.utk.edu/mcclung-tower/mcclung-tower-201/"
+    }
+  },
+  {
+    "id": "min-h-kao",
+    "name": "Min H Kao Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/min-h-kao/",
+    "rooms": {
+      "404": "https://classrooms.utk.edu/min-h-kao/min-kao-404/",
+      "405": "https://classrooms.utk.edu/min-h-kao/min-kao-405/",
+      "406": "https://classrooms.utk.edu/min-h-kao/min-kao-406/",
+      "419": "https://classrooms.utk.edu/min-h-kao/min-kao-419/",
+      "524": "https://classrooms.utk.edu/min-h-kao/min-kao-524/",
+      "525": "https://classrooms.utk.edu/min-h-kao/min-kao-525/",
+      "622": "https://classrooms.utk.edu/min-h-kao/min-kao-622/",
+      "623": "https://classrooms.utk.edu/min-h-kao/min-kao-623/"
+    }
+  },
+  {
+    "id": "morgan-hall",
+    "name": "Morgan Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/morgan-hall/",
+    "rooms": {
+      "212A": "https://classrooms.utk.edu/morgan-hall/morgan-212a/",
+      "212B": "https://classrooms.utk.edu/morgan-hall/morgan-212b/",
+      "226A": "https://classrooms.utk.edu/morgan-hall/morgan-226/"
+    }
+  },
+  {
+    "id": "mossman",
+    "name": "Mossman",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/mossman/",
+    "rooms": {
+      "101": "https://classrooms.utk.edu/mossman/mossman-101/",
+      "102": "https://classrooms.utk.edu/mossman/mossman-102/",
+      "201": "https://classrooms.utk.edu/mossman/mossman-201/",
+      "202": "https://classrooms.utk.edu/mossman/mossman-202/",
+      "204": "https://classrooms.utk.edu/mossman/mossman-204/",
+      "210": "https://classrooms.utk.edu/mossman/mossman-210/",
+      "211": "https://classrooms.utk.edu/mossman/mossman-211/",
+      "212": "https://classrooms.utk.edu/mossman/mossman-212/"
+    }
+  },
+  {
+    "id": "nielsen",
+    "name": "Nielsen Physics",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/nielsen/",
+    "rooms": {
+      "304": "https://classrooms.utk.edu/nielsen/nielsen-physics-304/",
+      "306": "https://classrooms.utk.edu/nielsen/nielsen-physics-306/",
+      "415": "https://classrooms.utk.edu/nielsen/nielsen-415/",
+      "608": "https://classrooms.utk.edu/nielsen/nielsen-physics-608/"
+    }
+  },
+  {
+    "id": "perkins",
+    "name": "Perkins Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/perkins/",
+    "rooms": {
+      "102": "https://classrooms.utk.edu/perkins/perkins-hall-102/",
+      "108": "https://classrooms.utk.edu/perkins/perkins-hall-108/",
+      "212": "https://classrooms.utk.edu/perkins/perkins-hall-212/",
+      "216": "https://classrooms.utk.edu/perkins/perkins-hall-216/",
+      "217": "https://classrooms.utk.edu/perkins/perkins-hall-217/",
+      "218": "https://classrooms.utk.edu/perkins/perkins-hall-218/",
+      "319": "https://classrooms.utk.edu/perkins/perkins-hall-319/",
+      "324": "https://classrooms.utk.edu/perkins/perkins-hall-324/",
+      "60": "https://classrooms.utk.edu/perkins/perkins-b60/",
+      "61": "https://classrooms.utk.edu/perkins/perkins-hall-b61/"
+    }
+  },
+  {
+    "id": "plant-biotech",
+    "name": "Plant Biotech Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/plant-biotech/",
+    "rooms": {
+      "113": "https://classrooms.utk.edu/plant-biotech/plant-biotechnology-113/",
+      "160": "https://classrooms.utk.edu/plant-biotech/plant-biotechnology-160/",
+      "410": "https://classrooms.utk.edu/plant-biotech/plant-biotechnology-410-departmental-classroom/"
+    }
+  },
+  {
+    "id": "science-and-engineering",
+    "name": "Science and Engineering Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/science-and-engineering/",
+    "rooms": {
+      "307": "https://classrooms.utk.edu/science-and-engineering/science-and-engineering-307/"
+    }
+  },
+  {
+    "id": "stokely",
+    "name": "Stokely Management Center",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/stokely/",
+    "rooms": {
+      "502": "https://classrooms.utk.edu/stokely/stokely-management-center-502/",
+      "609": "https://classrooms.utk.edu/stokely/stokely-management-center-609-departmentally-controlled-classroom/",
+      "701": "https://classrooms.utk.edu/stokely/stokely-management-center-701-departmentally-controlled-classroom/",
+      "703": "https://classrooms.utk.edu/stokely/stokely-management-center-703-departmentally-controlled-classroom/",
+      "G2": "https://classrooms.utk.edu/stokely/stokely-management-center-g2/",
+      "G4": "https://classrooms.utk.edu/stokely/stokely-management-center-g4/",
+      "M2": "https://classrooms.utk.edu/stokely/stokely-management-center-m2/"
+    }
+  },
+  {
+    "id": "strong",
+    "name": "Strong Hall",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/strong/",
+    "rooms": {
+      "101": "https://classrooms.utk.edu/strong/strong-101/",
+      "102": "https://classrooms.utk.edu/strong/strong-hall-cowan-cottage/",
+      "103": "https://classrooms.utk.edu/strong/strong-103/",
+      "104": "https://classrooms.utk.edu/strong/strong-104/",
+      "105": "https://classrooms.utk.edu/strong/strong-105/",
+      "106": "https://classrooms.utk.edu/strong/strong-106/",
+      "126": "https://classrooms.utk.edu/strong/strong-126/",
+      "201": "https://classrooms.utk.edu/strong/strong-hall-201/",
+      "211": "https://classrooms.utk.edu/strong/strong-hall-211/",
+      "212": "https://classrooms.utk.edu/strong/strong-hall-212/",
+      "218": "https://classrooms.utk.edu/strong/strong-hall-218/",
+      "222": "https://classrooms.utk.edu/strong/strong-hall-222/",
+      "223": "https://classrooms.utk.edu/strong/strong-hall-223/",
+      "227": "https://classrooms.utk.edu/strong/strong-hall-227/",
+      "232": "https://classrooms.utk.edu/strong/strong-hall-232/",
+      "233": "https://classrooms.utk.edu/strong/strong-hall-233/",
+      "235": "https://classrooms.utk.edu/strong/strong-hall-235/",
+      "237": "https://classrooms.utk.edu/strong/strong-hall-237/",
+      "242": "https://classrooms.utk.edu/strong/strong-hall-242/",
+      "B1": "https://classrooms.utk.edu/strong/strong-b001/"
+    }
+  },
+  {
+    "id": "student-union",
+    "name": "Student Union",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/student-union/",
+    "rooms": {
+      "225": "https://classrooms.utk.edu/student-union/student-union-225/",
+      "229": "https://classrooms.utk.edu/student-union/student-union-229-departmental-classroom/"
+    }
+  },
+  {
+    "id": "tickle",
+    "name": "Tickle Engineering",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/tickle-engineering/",
+    "rooms": {
+      "402": "https://classrooms.utk.edu/tickle-engineering/tickle-engineering-402/",
+      "404": "https://classrooms.utk.edu/tickle-engineering/tickle-engineering-404/",
+      "405": "https://classrooms.utk.edu/tickle-engineering/tickle-engineering-405/",
+      "410": "https://classrooms.utk.edu/tickle-engineering/tickle-engineering-410/",
+      "434": "https://classrooms.utk.edu/tickle-engineering/tickle-engineering-434/"
+    }
+  },
+  {
+    "id": "nursing-building",
+    "name": "UT Medical Center Nursing Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/nursing-building/",
+    "rooms": {
+      "116A": "https://classrooms.utk.edu/nursing-building/nursing-building-116a/",
+      "116B": "https://classrooms.utk.edu/nursing-building/nursing-building-116b/",
+      "116C": "https://classrooms.utk.edu/nursing-building/nursing-building-116c/",
+      "116D": "https://classrooms.utk.edu/nursing-building/nursing-building-116d/",
+      "209": "https://classrooms.utk.edu/nursing-building/nursing-building-209/",
+      "332A": "https://classrooms.utk.edu/nursing-building/nursing-building-332a/",
+      "332B": "https://classrooms.utk.edu/nursing-building/nursing-building-332b/",
+      "352A": "https://classrooms.utk.edu/nursing-building/nursing-building-352a/",
+      "352B": "https://classrooms.utk.edu/nursing-building/nursing-building-352b/"
+    }
+  },
+  {
+    "id": "vetmed",
+    "name": "Veterinary Medical Center",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/vetmed/",
+    "rooms": {
+      "A118": "https://classrooms.utk.edu/vetmed/vetmed-a118/",
+      "C205": "https://classrooms.utk.edu/vetmed/veterinary-medical-center-c205-departmentally-owned-classroom/",
+      "C228": "https://classrooms.utk.edu/vetmed/vet-med-c228/"
+    }
+  },
+  {
+    "id": "walters",
+    "name": "Walters Academic Building",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/walters/",
+    "rooms": {
+      "B314": "https://classrooms.utk.edu/walters/walters-b314/",
+      "M307": "https://classrooms.utk.edu/walters/walters-m307/",
+      "M309": "https://classrooms.utk.edu/walters/walters-m309/",
+      "M311": "https://classrooms.utk.edu/walters/walters-m311/",
+      "M401": "https://classrooms.utk.edu/walters/walters-academic-m401/",
+      "M415": "https://classrooms.utk.edu/walters/walters-m415/"
+    }
+  },
+  {
+    "id": "zec",
+    "name": "Zeanah Engineering Complex",
+    "aliases": [],
+    "source": "https://classrooms.utk.edu/zec/",
+    "rooms": {
+      "123": "https://classrooms.utk.edu/zec/zeanah-engineering-complex-123/",
+      "170": "https://classrooms.utk.edu/zec/zec-170/",
+      "171": "https://classrooms.utk.edu/zec/zec-171/",
+      "177": "https://classrooms.utk.edu/zec/zec-177/",
+      "178": "https://classrooms.utk.edu/zec/zec-178/",
+      "261": "https://classrooms.utk.edu/zec/zeanah-engineering-complex-261/",
+      "263": "https://classrooms.utk.edu/zec/zeanah-engineering-complex-263/",
+      "270": "https://classrooms.utk.edu/zec/zec-270/",
+      "271": "https://classrooms.utk.edu/zec/zec-271/",
+      "277": "https://classrooms.utk.edu/zec/zec-277/",
+      "278": "https://classrooms.utk.edu/zec/zec-278/",
+      "358": "https://classrooms.utk.edu/zec/zeanah-engineering-complex-358/",
+      "360": "https://classrooms.utk.edu/zec/zeanah-engineering-complex-360/",
+      "362": "https://classrooms.utk.edu/zec/zeanah-engineering-complex-362/",
+      "370": "https://classrooms.utk.edu/zec/zec-370/",
+      "371": "https://classrooms.utk.edu/zec/zec-371/",
+      "377": "https://classrooms.utk.edu/zec/zec-377/",
+      "378": "https://classrooms.utk.edu/zec/zec-378/",
+      "423": "https://classrooms.utk.edu/zec/zeanah-engineering-complex-423/"
     }
   }
 ]
