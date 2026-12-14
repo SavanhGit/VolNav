@@ -1,0 +1,33 @@
+{
+  "name": "volnav",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "python -m http.server 3100 --directory out",
+    "test": "node --test test/*.test.mjs",
+    "check": "tsc --noEmit",
+    "postbuild": "node scripts/offline.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "lucide-react": "^1.91.0",
+    "maplibre-gl": "^5.24.2",
+    "next": "^16.5.1",
+    "pmtiles": "^4.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
