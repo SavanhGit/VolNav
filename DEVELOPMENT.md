@@ -9,6 +9,14 @@ Use Node.js 22.12 or later and npm. The committed data supports a local build wi
 - `npx playwright install chromium` followed by `npm run e2e` tests the build at desktop and mobile viewport sizes. Set CHROMIUM_PATH for a system browser.
 - `node src/cli.mjs HSS 103A` runs the original exact lookup.
 
+## Cloudflare deployment
+
+The `volnav` Worker builds the GitHub repository's `main` branch with
+`npm run build` and deploys with `npx wrangler deploy`. Wrangler serves the
+static export in `out/`, including the offline cache and campus map data.
+To check the deployment package locally, use Node.js 22.19 or later,
+build the site and run `npx wrangler deploy --dry-run`.
+
 ## Data sources and refresh
 
 UT Classroom Search was reviewed on December 14, 2026. With Python 3, Beautiful Soup 4 and curl, run `python scripts/directory.py` to refresh. Inspect the diff and the script's review messages. Two combined rooms at Geier each have two searchable identifiers. ANR 219 has two listings and uses the first. The named Toyota Auditorium listing has no room number. The directory does not represent all campus spaces.
