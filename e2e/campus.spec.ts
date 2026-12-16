@@ -23,6 +23,8 @@ test("3D campus, multi-category legend and HSS bridge levels", async ({
   await button("Switch to 3D").click();
   await button("Legend and filters").click();
   await expect(page.getByRole("list", { name: "Map symbols" })).toBeVisible();
+  for (const label of ["Footpath", "Footbridge", "Stairs", "Crossing", "Tree"])
+    await expect(page.getByText(label, { exact: true })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("276 mapped places");
   await button("Dining").click();
   await button("Libraries").click();

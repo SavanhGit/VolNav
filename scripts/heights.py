@@ -1,6 +1,8 @@
 """Estimate building heights in metres for the local vector map."""
 import re
 
+HEIGHT_TAGS = ("height", "building:levels")
+
 
 # Typical above-ground storeys for untagged footprints, guided by local OSM
 # medians. Use two storeys for generic buildings and uncommon types.

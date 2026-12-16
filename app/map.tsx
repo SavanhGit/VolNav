@@ -10,6 +10,7 @@ import type {
 } from "maplibre-gl";
 import { FileSource, PMTiles } from "pmtiles";
 import { LocateFixed, Minus, Plus, Compass } from "lucide-react";
+import { landscape } from "./landscape";
 import campusPlaces from "../data/places.json";
 import { all } from "../src/directory.mjs";
 import { icons, palette, stairNote, type Place, type Walk } from "./places";
@@ -87,52 +88,7 @@ function style(dark: boolean): StyleSpecification {
       paint: { "fill-color": c },
     });
   }
-  const width = (
-    size: number,
-  ): import("maplibre-gl").ExpressionSpecification => [
-    "interpolate",
-    ["exponential", 2],
-    ["zoom"],
-    12,
-    size / 16,
-    16,
-    size,
-    20,
-    size * 16,
-  ];
-  function line(k: string, c: string, size: number, border = false) {
-    layers.push({
-      ...base,
-      id: k + (border ? "-edge" : ""),
-      type: "line",
-      filter: is(k),
-      layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": c, "line-width": width(size) },
-    });
-  }
-  fill("campus", color("#e7efdb", "#27382f"));
-  fill("parking", color("#e4e3df", "#394048"));
-  fill("green", color("#c8e3c0", "#314c39"));
-  fill("pitch", color("#acd6ae", "#365c44"));
-  fill("water", color("#a6d6ec", "#203f58"));
-  layers.push({
-    ...base,
-    id: "tree",
-    type: "circle",
-    filter: is("tree"),
-    paint: {
-      "circle-radius": width(3),
-      "circle-color": color("#b2d5aa", "#41624c"),
-    },
-  });
-  const roads = ["minor", "street", "main"],
-    sizes = [4.5, 9, 15];
-  roads.forEach((k, i) =>
-    line(k, color("#d3d3cb", "#181c20"), sizes[i] + 2, true),
-  );
-  roads.forEach((k, i) => line(k, color("#fffefa", "#4b535b"), sizes[i]));
-  line("walk", color("#d5d4c4", "#1f2a2b"), 3.8, true);
-  line("walk", color("#fffdf5", "#607067"), 2.5);
+  layers.push(...landscape(dark));
   layers.push({
     ...base,
     id: "shadows",

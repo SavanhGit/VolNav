@@ -107,16 +107,75 @@
   background: white;
 }
 
-.path {
+.path,
+.stairs,
+.crossing,
+.bridge {
   width: 26px;
-  height: 5px;
-  border: 1px solid #b6b5a5;
-  background: #fffdf5;
+  height: 7px;
 }
 
-:global(.night) .path {
-  border-color: #1f2a2b;
-  background: #607067;
+.path,
+.stairs {
+  --path-fill: #f4dfc8;
+  --path-edge: #ad8067;
+  --tread: #9c6c55;
+  border: 1px solid var(--path-edge);
+  background: var(--path-fill);
+}
+
+:global(.night) .path,
+:global(.night) .stairs {
+  --path-fill: #ba9278;
+  --path-edge: #3c2e29;
+  --tread: #664b3f;
+}
+
+.stairs {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--tread) 0 1px,
+    var(--path-fill) 1px 4px
+  );
+}
+
+.crossing {
+  --stripe: #fff8e9;
+  --deck: #aaa49a;
+  border: 1px solid var(--deck);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--stripe) 0 2px,
+    var(--deck) 2px 5px
+  );
+}
+
+:global(.night) .crossing {
+  --stripe: #ded2bd;
+  --deck: #312e2a;
+}
+
+.bridge {
+  height: 8px;
+  border: 2px solid #785744;
+  background: #e1bc97;
+}
+
+:global(.night) .bridge {
+  border-color: #2c2220;
+  background: #c9a284;
+}
+
+.tree {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #73936e;
+  background: radial-gradient(circle at 36% 36%, #bad0aa 0 26%, #96b58b 32%);
+}
+
+:global(.night) .tree {
+  border-color: #3c5643;
+  background: radial-gradient(circle at 36% 36%, #87a283 0 26%, #648265 32%);
 }
 
 .route {

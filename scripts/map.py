@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 from approaches import connect_entrances
 from heights import building_height
 
-coords,points,ways=json.load(open(sys.argv[1]))
+coords,points,ways,*raw_metadata=json.load(open(sys.argv[1]))
+relation_heights=raw_metadata[0] if raw_metadata else {}
 points={int(k):v for k,v in points.items()}
 coords={int(k):v for k,v in coords.items()}
 # UT directory ID -> OpenStreetMap way (negative numbers denote relations).
@@ -47,7 +48,12 @@ for i,ns,t,complete in ways:
     if h and complete and h not in ('construction','proposed','elevator'):
         path=h in ('pedestrian','steps','footway','path','cycleway')
         road='minor' if h in ('service','track','living_street') else 'main' if h.startswith(('trunk','motorway','primary','secondary')) else 'street'
-        add('walk' if path else road,line(xy),label=t.get('name',''))
+        markings = {}
+        if path:
+            if h == 'steps': markings['stairs'] = 1
+            if t.get('bridge') not in (None, 'no'): markings['bridge'] = 1
+            if t.get('footway') == 'crossing': markings['crossing'] = 1
+        add('walk' if path else road,line(xy),label=t.get('name',''),**markings)
         if (path or h=='living_street') and ok(t) and t.get('area')!='yes' and not t.get('indoor') and (h!='cycleway' or t.get('foot') in ('yes','designated')):
             for a,b in zip(ns,ns[1:]):
                 if not (ok(points.get(a,{})) and ok(points.get(b,{}))): continue
@@ -69,6 +75,7 @@ for f in json.load(open(sys.argv[2]))['features']:
     if g.is_empty:continue
     if t.get('natural')=='water':add('water',mapping(g))
     elif t.get('building') or i==-21459078:
+        t={**t,**relation_heights.get(str(-i),{})}
         footprints[i]=(g,[],t)
         add('building',mapping(g),osm=i,height=building_height(t))
 for n,t in points.items():

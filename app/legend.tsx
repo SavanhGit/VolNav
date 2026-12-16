@@ -94,6 +94,22 @@ export default function Legend({ categories, onChange, onDone }: Props) {
           Footpath
         </li>
         <li>
+          <span aria-hidden="true" className={styles.stairs} />
+          Stairs
+        </li>
+        <li>
+          <span aria-hidden="true" className={styles.crossing} />
+          Crossing
+        </li>
+        <li>
+          <span aria-hidden="true" className={styles.bridge} />
+          Footbridge
+        </li>
+        <li>
+          <span aria-hidden="true" className={styles.tree} />
+          Tree
+        </li>
+        <li>
           <span aria-hidden="true" className={styles.route} />
           Walking preview
         </li>
