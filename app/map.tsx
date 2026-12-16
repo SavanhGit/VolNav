@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Marker } from "maplibre-gl";
 import type {
   Map as MapGL,
   StyleSpecification,
@@ -8,20 +9,12 @@ import type {
   LayerSpecification,
 } from "maplibre-gl";
 import { FileSource, PMTiles } from "pmtiles";
-import { LocateFixed, Minus, Plus, Layers, Compass } from "lucide-react";
+import { LocateFixed, Minus, Plus, Compass } from "lucide-react";
+import campusPlaces from "../data/places.json";
 import { all } from "../src/directory.mjs";
-import { icons, type Place, type Walk } from "./places";
+import { icons, palette, stairNote, type Place, type Walk } from "./places";
 import { renderToStaticMarkup } from "react-dom/server";
 
-const palette: Record<string, string> = {
-  Academic: "#537493",
-  Athletics: "#37816b",
-  Dining: "#bf672e",
-  Housing: "#866eaa",
-  Libraries: "#b86235",
-  Parking: "#5277a4",
-  Campus: "#427875",
-};
 const featured = [
   "hodges",
   "student-union",
@@ -42,6 +35,9 @@ const featured = [
 const centre: [number, number] = [-83.9292, 35.95445];
 const empty = { type: "FeatureCollection" as const, features: [] };
 const places = all as Place[];
+const campusFootprintIds = [
+  ...new Set(campusPlaces.flatMap(({ osm }) => (osm == null ? [] : [osm]))),
+];
 const destinationData = {
   type: "FeatureCollection" as const,
   features: places
@@ -165,6 +161,22 @@ function style(dark: boolean): StyleSpecification {
     },
     {
       ...base,
+      id: "buildings-3d",
+      type: "fill-extrusion",
+      filter: [
+        "all",
+        ["==", ["get", "kind"], "building"],
+        ["in", ["get", "osm"], ["literal", campusFootprintIds]],
+      ],
+      paint: {
+        "fill-extrusion-height": ["get", "height"],
+        "fill-extrusion-color": color("#e5ded2", "#657076"),
+        "fill-extrusion-opacity": 0.98,
+        "fill-extrusion-vertical-gradient": true,
+      },
+    },
+    {
+      ...base,
       id: "streetNames",
       type: "symbol",
       filter: ["in", "kind", "street", "main", "minor"],
@@ -195,17 +207,6 @@ function style(dark: boolean): StyleSpecification {
       type: "line",
       layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#f57813", "line-width": 6 },
-    },
-    {
-      id: "ends",
-      type: "circle",
-      source: "ends",
-      paint: {
-        "circle-color": "#fff",
-        "circle-stroke-color": "#e16f0b",
-        "circle-stroke-width": 4,
-        "circle-radius": 5,
-      },
     },
     {
       id: "selected",
@@ -253,6 +254,17 @@ function style(dark: boolean): StyleSpecification {
       },
     },
     {
+      id: "ends",
+      type: "circle",
+      source: "ends",
+      paint: {
+        "circle-color": "#fff",
+        "circle-stroke-color": "#e16f0b",
+        "circle-stroke-width": 4,
+        "circle-radius": 5,
+      },
+    },
+    {
       id: "position",
       type: "circle",
       source: "position",
@@ -266,6 +278,7 @@ function style(dark: boolean): StyleSpecification {
   );
   return {
     version: 8,
+    light: { anchor: "viewport", position: [1.35, 210, 40], intensity: 0.42 },
     sources: {
       campus: {
         type: "vector",
@@ -306,27 +319,36 @@ async function loadIcon(category: string) {
   return img;
 }
 type Props = {
+  panelKey: string;
   selected?: Place;
-  category: string;
+  entrance: string;
+  chooseEntrance?: (label: string) => void;
+  categories: string[];
   walk?: Walk;
   dark: boolean;
   position?: [number, number];
   choose: (p?: Place) => void;
   locate: () => void;
-  settings: () => void;
 };
 export default function CampusMap({
+  panelKey,
   selected,
-  category,
+  entrance,
+  chooseEntrance,
+  categories,
   walk,
   dark,
   position,
   choose,
   locate,
-  settings,
 }: Props) {
   const container = useRef<HTMLDivElement>(null);
+  const doorMarkers = useRef<Marker[]>([]);
   const [map, setMap] = useState<MapGL>();
+  const [threeD, setThreeD] = useState(true);
+  const current3D = useRef(threeD);
+  current3D.current = threeD;
+  const pitch = threeD ? (selected ? 22 : 43) : 0;
   const [error, setError] = useState(false);
   const select = useRef(choose);
   select.current = choose;
@@ -359,6 +381,7 @@ export default function CampusMap({
           center: centre,
           zoom: innerWidth < 600 ? 15.5 : 16,
         }),
+        pitch: current3D.current ? 43 : 0,
         minZoom: 13,
         maxZoom: 19,
         maxBounds: [
@@ -383,7 +406,7 @@ export default function CampusMap({
       m.on("click", (e) => {
         if (!m.getLayer("labels")) return;
         const f = m.queryRenderedFeatures(e.point, {
-          layers: ["labels", "building", "highlight"],
+          layers: ["labels", "building", "highlight", "buildings-3d"],
         })[0];
         select.current(
           places.find(
@@ -423,11 +446,94 @@ export default function CampusMap({
     };
   }, [dark]);
   useEffect(() => {
+    if (!map || !selected?.entrances || !chooseEntrance) return;
+    const doors = selected.entrances;
+    const markers = doors.map((door) => {
+      const button = document.createElement("button");
+      button.className = "door-marker";
+      button.textContent = door.label;
+      button.title = [
+        `Entrance ${door.label}`,
+        door.side,
+        stairNote(door).toLowerCase(),
+      ]
+        .filter(Boolean)
+        .join(", ");
+      button.setAttribute("aria-label", button.title);
+      button.onclick = (event) => {
+        event.stopPropagation();
+        chooseEntrance(door.label);
+      };
+      // Separate controls for stacked doors without changing their coordinates.
+      const stack = doors.filter(
+        (other) => other.xy[0] === door.xy[0] && other.xy[1] === door.xy[1],
+      );
+      const offset = (stack.indexOf(door) - (stack.length - 1) / 2) * 43;
+      return new Marker({ element: button, offset: [offset, 0] })
+        .setLngLat(door.xy)
+        .addTo(map);
+    });
+    doorMarkers.current = markers;
+    const update = () => {
+      for (const marker of markers)
+        marker.getElement().hidden = map.getZoom() < 16;
+    };
+    update();
+    map.on("zoom", update);
+    return () => {
+      map.off("zoom", update);
+      for (const marker of markers) marker.remove();
+      doorMarkers.current = [];
+    };
+  }, [map, selected, chooseEntrance]);
+  useEffect(() => {
+    for (const marker of doorMarkers.current) {
+      const button = marker.getElement();
+      button.setAttribute(
+        "aria-pressed",
+        String(entrance === button.textContent),
+      );
+    }
+  }, [map, selected, entrance, chooseEntrance]);
+  useEffect(() => {
     if (!map || !map.getLayer("labels")) return;
+    const categoryFilter: FilterSpecification = [
+      "in",
+      ["get", "category"],
+      ["literal", categories],
+    ];
     map.setFilter(
       "labels",
-      category === "All" ? null : ["==", "category", category],
+      categories.length
+        ? selected
+          ? ["any", categoryFilter, ["==", ["get", "id"], selected.id]]
+          : categoryFilter
+        : null,
     );
+    // A short code fits between the entrance controls on a selected building.
+    map.setLayoutProperty(
+      "labels",
+      "text-field",
+      selected?.entrances && selected.codes[0]
+        ? [
+            "case",
+            ["==", ["get", "id"], selected.id],
+            selected.codes[0],
+            ["get", "label"],
+          ]
+        : ["get", "label"],
+    );
+    map.setLayoutProperty(
+      "buildings-3d",
+      "visibility",
+      threeD ? "visible" : "none",
+    );
+    map.setPaintProperty("buildings-3d", "fill-extrusion-color", [
+      "case",
+      ["==", ["get", "osm"], selected?.osm ?? 0],
+      "#ff922c",
+      dark ? "#657076" : "#e5ded2",
+    ]);
     (map.getSource("selected") as GeoJSONSource).setData(
       selected?.xy && !walk
         ? { type: "Point", coordinates: selected.xy }
@@ -449,42 +555,102 @@ export default function CampusMap({
         ? { type: "LineString", coordinates: points }
         : empty,
     );
-    const mobile = innerWidth < 700;
-    const padding = mobile
-      ? {
-          top: 80,
-          bottom: Math.min(380, innerHeight * 0.42 + 15),
-          left: 25,
-          right: 25,
+  }, [selected, map, walk, categories, threeD, dark]);
+  useEffect(() => {
+    if (!map) return;
+    if (!selected?.xy) {
+      if (map.getPitch() !== pitch) map.easeTo({ pitch, duration: 350 });
+      return;
+    }
+    const canvas = map.getContainer();
+    const sheet = canvas.parentElement?.querySelector<HTMLElement>(".sheet");
+    if (!sheet) return;
+    const points = walk?.points ?? selected.entrances?.map((door) => door.xy);
+    const center = selected.xy;
+    const ready = () => {
+      canvas.dataset.route = "ready";
+    };
+    const frame = (animate: boolean) => {
+      const mobile = canvas.clientWidth < 700;
+      const { width, height } = sheet.getBoundingClientRect();
+      const visible = canvas.clientHeight - (mobile ? height : 0);
+      // Keep the current viewpoint while the expanded sheet covers most of the map.
+      if (visible < 155) return;
+      const margin = walk ? 27 : 48;
+      const padding = mobile
+        ? {
+            top: Math.min(112, visible * 0.53),
+            bottom: height + margin,
+            left: margin,
+            right: margin,
+          }
+        : { left: width + 56, right: 90, top: 100, bottom: 65 };
+      const duration =
+        animate && !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 400
+          : 0;
+      if (points?.length) {
+        const x = points.map((p) => p[0]),
+          y = points.map((p) => p[1]);
+        if (walk) {
+          canvas.dataset.route = "pending";
+          map.off("idle", ready);
+          map.once("idle", ready);
         }
-      : {
-          left: Math.min(460, innerWidth * 0.54),
-          right: 92,
-          top: 100,
-          bottom: 70,
-        };
-    map.getContainer().dataset.route = "pending";
-    if (points?.length) {
-      map.once("idle", () => {
-        map.getContainer().dataset.route = "ready";
-      });
-      const x = points.map((p) => p[0]),
-        y = points.map((p) => p[1]);
-      map.fitBounds(
-        [
-          [Math.min(...x), Math.min(...y)],
-          [Math.max(...x), Math.max(...y)],
-        ],
-        { padding, maxZoom: 17, duration: 520 },
-      );
-    } else if (selected?.xy)
-      map.easeTo({
-        center: selected.xy,
-        zoom: 17.25,
-        offset: mobile ? [0, -110] : [165, 0],
-        duration: 480,
-      });
-  }, [selected, map, walk, category]);
+        map.fitBounds(
+          [
+            [Math.min(...x), Math.min(...y)],
+            [Math.max(...x), Math.max(...y)],
+          ],
+          {
+            padding,
+            maxZoom: walk ? 17 : 17.55,
+            pitch,
+            duration,
+            linear: true,
+          },
+        );
+      } else {
+        map.easeTo({
+          center,
+          zoom: 17.25,
+          pitch,
+          offset: [
+            (padding.left - padding.right) / 2,
+            (padding.top - padding.bottom) / 2,
+          ],
+          duration,
+        });
+      }
+    };
+    frame(true);
+    // Coalesce snap animation frames and visual viewport changes into one refit.
+    let timer: number | undefined;
+    const size = () =>
+      [
+        canvas.clientWidth,
+        canvas.clientHeight,
+        sheet.offsetWidth,
+        sheet.offsetHeight,
+      ].join(",");
+    let last = size();
+    const observer = new ResizeObserver(() => {
+      const current = size();
+      if (last === current) return;
+      last = current;
+      if (walk) canvas.dataset.route = "pending";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => frame(false), 60);
+    });
+    observer.observe(sheet);
+    observer.observe(canvas);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      map.off("idle", ready);
+      delete canvas.dataset.route;
+    };
+  }, [map, selected, walk, panelKey, pitch]);
   useEffect(() => {
     if (!map || !position) return;
     (map.getSource("position") as GeoJSONSource).setData({
@@ -495,15 +661,24 @@ export default function CampusMap({
   }, [map, position, selected]);
   return (
     <>
-      <div className="canvas" ref={container} />
+      <div
+        className="canvas"
+        data-view={threeD ? "3d" : "2d"}
+        ref={container}
+      />
       {error && (
         <div className="issue">
           Map unavailable. You can still search the directory.
         </div>
       )}
       <div className={"tools " + (selected ? "move" : "")}>
-        <button title="Map settings" onClick={settings}>
-          <Layers />
+        <button
+          className="dimension"
+          title={threeD ? "Switch to 2D" : "Switch to 3D"}
+          aria-label={threeD ? "Switch to 2D" : "Switch to 3D"}
+          onClick={() => setThreeD(!threeD)}
+        >
+          {threeD ? "2D" : "3D"}
         </button>
         <button
           title="Show entire campus"
@@ -513,7 +688,7 @@ export default function CampusMap({
               center: [-83.933, 35.953],
               zoom: 14.6,
               bearing: 0,
-              pitch: 0,
+              pitch: threeD ? 43 : 0,
             });
           }}
         >

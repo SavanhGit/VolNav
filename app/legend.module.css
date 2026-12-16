@@ -1,0 +1,156 @@
+.hint {
+  margin: 0 0 10px;
+}
+
+.filters,
+.key {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+.filters button {
+  justify-content: flex-start;
+  padding: 5px 9px;
+  min-height: 46px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--glow);
+  font-weight: 700;
+}
+
+.pin {
+  display: grid;
+  position: relative;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  color: white;
+}
+
+.pin svg + svg {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  padding: 1px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #281b0c;
+  outline: 1px solid var(--glow);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.key {
+  margin-top: 12px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+  row-gap: 9px;
+  font-size: 13px;
+}
+
+.key li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 9px;
+  padding-left: 9px;
+  min-height: 22px;
+}
+
+.key span {
+  justify-self: center;
+  border-radius: 16px;
+}
+
+.selected,
+.door,
+.position {
+  width: 21px;
+  height: 21px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--line);
+  background: var(--accent);
+}
+
+.position {
+  width: 16px;
+  height: 16px;
+  background: #2678ec;
+}
+
+.door {
+  background: #253c40;
+  color: white;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.end {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #e16f0b;
+  background: white;
+}
+
+.path {
+  width: 26px;
+  height: 5px;
+  border: 1px solid #b6b5a5;
+  background: #fffdf5;
+}
+
+:global(.night) .path {
+  border-color: #1f2a2b;
+  background: #607067;
+}
+
+.route {
+  width: 26px;
+  height: 8px;
+  border: 1.5px solid white;
+  background: #f57813;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.footer button {
+  width: 40%;
+  margin: 0;
+}
+
+@media (max-width: 385px) {
+  .filters,
+  .key {
+    column-gap: 6px;
+  }
+
+  .filters button,
+  .key li {
+    padding-inline: 4px;
+    gap: 6px;
+    font-size: 13px;
+  }
+}

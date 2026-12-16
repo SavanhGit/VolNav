@@ -6,16 +6,24 @@ VolNav is a mobile-friendly campus map for the University of Tennessee, Knoxvill
 
 - **Building codes.** Search by the abbreviations on a class schedule, including `AYR` for Ayres Hall, `HBB` for Haslam Business and `LIB` for Hodges Library. Shared codes show multiple choices.
 - **Classroom search.** Look up a room like `HSS 103A` or `Ayres G003`. If a search matches several rooms, VolNav shows the choices alongside their building names.
-- **Interactive campus map.** Explore academic buildings, libraries, residence halls, dining, parking and athletics. Select a building to see its location, available classroom listings and links to more information.
+- **Spelling suggestions.** A mistyped building name like `hodgs` can bring up Hodges Library. Suggestions work offline and leave the choice to you.
+- **3D campus map.** VolNav opens in 3D with a one-tap switch to 2D. Matched UT Knoxville buildings stand out against a flat neighborhood map. Heights are approximate. On phones, building and route panels expand for details or shrink to show more of the map.
+- **Legend and filters.** See what each symbol means and combine categories like libraries and dining. Filters apply to map labels and search results.
 - **Saved places.** Keep frequently visited classrooms and buildings together on your device. Recent searches make it easy to return to a destination between classes.
 - **Offline access.** Once the campus data is cached, the map, directory and walking previews work without a connection. External university pages still require internet access.
 - **Light and dark themes.** The map can follow your device settings or use a theme you choose.
 
 ## Current coverage
 
-The development version includes **356 room listings across 47 buildings** from [UT Classroom Search](https://classrooms.utk.edu/), **300 distinct codes** from [UT’s building inventory](https://www.arcgis.com/home/item.html?id=1f23b03944734e97a0e202a19d6382a3) and **276 mapped destinations**. Some listings are directory-only, including locations outside the campus map. Classroom results identify the building. Indoor room locations are planned.
+The development version includes **356 room listings across 47 buildings** from [UT Classroom Search](https://classrooms.utk.edu/), **300 distinct codes** from [UT’s building inventory](https://www.arcgis.com/home/item.html?id=1f23b03944734e97a0e202a19d6382a3) and **305 searchable destinations**, including **276 on the map**. Some listings are directory-only, including locations outside the campus map. Classroom results identify the building. Indoor room locations are planned.
 
-Walking directions are in preview between **Ayres Hall, the Student Union, the Art and Architecture Building, the Haslam Music Center and the Jessie Harris Building**. VolNav draws a route along mapped paths and estimates walking time and distance. You can choose a starting building or optionally use your location.
+Walking previews connect **eight buildings** including Haslam Business, Humanities and Social Sciences, Hodges Library, Ayres Hall, the Student Union, Art and Architecture, Haslam Music Center and Jessie Harris. VolNav draws a route along mapped paths and estimates walking time and distance. You can choose a starting building or optionally use your location.
+
+VolNav suggests the shortest mapped walk. At three buildings you can also choose a specific door for arrival or departure. The letters are VolNav references and may differ from campus signage.
+
+- **Haslam Business (HBB)** has four mapped doors. Take the stairs down to enter A and up to leave. B faces Volunteer Boulevard, C faces Stokely and D faces the circular plaza.
+- **Humanities and Social Sciences (HSS)** has seven mapped doors. F is on the bridge and G is on the sidewalk directly below.
+- **Hodges Library (LIB)** has three mapped doors. A faces Melrose Avenue, B faces Volunteer Boulevard and C is on the west side. B has entrance stairs.
 
 Routes may include stairs. Entrances and paths have not been field-verified, and temporary closures may be missing. Follow posted campus signs.
 
