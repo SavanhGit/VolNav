@@ -52,6 +52,14 @@ for (const r of codes) {
 export const all = [...catalogue.values()];
 const index = all.map((b) => ({
   b,
+  words: [
+    ...new Set(
+      [b.name, ...b.aliases]
+        .join(" ")
+        .toLowerCase()
+        .match(/[a-z]+/g),
+    ),
+  ],
   names: [
     ...new Set(
       [
@@ -65,11 +73,16 @@ const index = all.map((b) => ({
     ),
   ],
 }));
+function includesCategory(filter, category) {
+  return Array.isArray(filter)
+    ? !filter.length || filter.includes(category)
+    : filter === "All" || filter === category;
+}
 export function search(query, category = "All") {
   const q = clean(query),
     hits = [];
   for (const { b, names } of index) {
-    if (category !== "All" && category !== b.category) continue;
+    if (!includesCategory(category, b.category)) continue;
     let score = Infinity;
     for (const name of names) {
       if (q === name) score = 1;
@@ -91,4 +104,34 @@ export function search(query, category = "All") {
   return (exact.length ? exact : hits).sort(
     (a, b) => a.score - b.score || a.b.name.localeCompare(b.b.name),
   );
+}
+
+function oneEditAway(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  // After the first mismatch, the rest must agree exactly.
+  if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+  if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+  if (i === a.length) return false;
+  return (
+    a.slice(i + 1) === b.slice(i + 1) ||
+    (a[i] === b[i + 1] &&
+      a[i + 1] === b[i] &&
+      a.slice(i + 2) === b.slice(i + 2))
+  );
+}
+
+export function suggest(query, category = "All") {
+  const q = query.trim().toLowerCase();
+  if (!/^[a-z]{5,}$/.test(q) || search(q, category).length) return [];
+  return index
+    .filter(
+      ({ b, words }) =>
+        includesCategory(category, b.category) &&
+        words.some((word) => oneEditAway(q, word)),
+    )
+    .sort((a, b) => a.b.name.localeCompare(b.b.name))
+    .slice(0, 3)
+    .map(({ b }) => ({ b, room: "" }));
 }
