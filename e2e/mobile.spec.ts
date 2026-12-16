@@ -120,6 +120,11 @@ test("panel sizes, rotation and GPS denial preserve manual routes", async ({
   await expect(panel).toHaveAttribute("data-size", "compact");
   await expect(page.locator(".canvas")).toHaveAttribute("data-route", "ready");
   await page.screenshot({ path: info.outputPath("small-route.png") });
+  await button("Switch to 2D").click();
+  await expect(page.locator(".canvas")).toHaveAttribute("data-view", "2d");
+  await expect(page.locator(".door-note")).toContainText("Stairs");
+  await expect(page.locator(".canvas")).toHaveAttribute("data-route", "ready");
+  await page.screenshot({ path: info.outputPath("flat-route.png") });
   await button("End route").click();
   await expect(panel).toHaveAttribute("data-size", "half");
 });

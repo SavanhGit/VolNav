@@ -509,6 +509,14 @@ p {
   main:has(.panel) .maplibregl-ctrl-bottom-left {
     display: none;
   }
+  /* Keep the view switch within reach while reading a building or route. */
+  main:has(.sheet) .tools.move {
+    display: block;
+    inset: 72px auto auto 13px;
+  }
+  main:has(.sheet) .tools.move > :not(.dimension) {
+    display: none;
+  }
   .notice {
     bottom: auto;
     top: 82px;
@@ -646,7 +654,7 @@ select:focus-visible {
   .sheet {
     --compact: min(202px, 35dvh);
     --half: 50dvh;
-    --expanded: min(78dvh, 100dvh - 96px);
+    --expanded: min(78dvh, 100dvh - 122px);
     --snap: var(--half);
     height: clamp(
       var(--compact),
