@@ -21,7 +21,7 @@ build the site and run `npx wrangler deploy --dry-run`.
 
 UT Classroom Search was reviewed on December 14, 2026. With Python 3, Beautiful Soup 4 and curl, run `python scripts/directory.py` to refresh. Inspect the diff and the script's review messages. Two combined rooms at Geier each have two searchable identifiers. ANR 219 has two listings and uses the first. The named Toyota Auditorium listing has no room number. The directory does not represent all campus spaces.
 
-Geographic data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Derived geographic files include the map archive, walking graph and place records. The December 13, 2026 [Geofabrik Tennessee extract](https://download.geofabrik.de/north-america/us/tennessee.html) had MD5 `386460391095e9aacf3bab09387200e9`. Use the same extract for both processing steps. With osmium 4, Shapely 2 and GDAL 3.10 with PMTiles support:
+Geographic data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Derived geographic files include the map archive, illustrated geometry, walking graph and place records. The December 13, 2026 [Geofabrik Tennessee extract](https://download.geofabrik.de/north-america/us/tennessee.html) had MD5 `386460391095e9aacf3bab09387200e9`. Use the same extract for both processing steps. With osmium 4, Shapely 2.1 or newer with GEOS 3.10 or newer, and GDAL 3.10 with PMTiles support:
 
 ```sh
 python scripts/extract.py tennessee.osm.pbf /tmp/raw.json
@@ -35,6 +35,16 @@ python scripts/map.py /tmp/raw.json /tmp/areas.json
 Review the ID matches in the map generator on every update. The campus directory and the OSM building list overlap. Dabney and Buehler share a footprint. Only buildings with an entrance node on the pedestrian graph receive route previews. GPS starts use a nearby graph vertex within 35 meters. These are map-based estimates, pending field checks. No indoor, step-free or real-time closure guidance is provided.
 
 The 3D layer uses only the distinct OSM IDs linked to campus directory records in `data/places.json`. Keep buildings with only a coordinate pin flat until their footprint is matched. Preserve negative IDs for OSM relations. The local tile archive supplies heights in meters from OSM height tags, then floor counts multiplied by 3.2 m, then typical values by building type in `scripts/heights.py`. These estimates are for orientation only.
+
+Run the extractor again when upgrading from an older three-element raw file. The fourth element preserves height and level tags for OSM multipolygons. The 29 m height of Neyland Stadium and three levels of HSS depend on that index. The matching GDAL export supplies the polygons. Stair, bridge and crossing flags in the walking layer come from OSM tags and affect only rendering. A path without a stair symbol can still have steps.
+
+### Illustrated campus
+
+`scripts/map.py` builds `public/architecture.bin` alongside the tiles. `scripts/architecture.py` uses local meter coordinates, building outlines and estimated heights to generate an indexed triangle mesh. The five landmark treatments, windows, roof shapes, shadows and entrance details are illustrations. Recheck the alignment of the landmark geometry and the stadium inner ring when footprints change. The tessellator requires Shapely 2.1 or newer. Rebuild the model when changing `scripts/entrances.json`. Keep routing independent of the model.
+
+The VNA1 file is gzip-compressed. Its 32-byte little-endian header contains the magic, three unsigned 32-bit counts (buildings, vertices and indices), then the origin longitude and latitude as doubles. A signed 64-bit ID per building precedes 16-byte vertices and unsigned 32-bit triangle indices. The renderer in `app/architecture.ts` draws the campus in one WebGL call. The basic extrusions remain available when the model cannot load. Flat mode leaves the walking symbols visible. Both the mesh and tile archive are in the offline cache.
+
+### Entrances
 
 The [Hodges worksheet](docs/hodges-entrances.png) provides the reference letters. A contributor traced six approaches in December 2026 and reported stairs only at B. The traces in `scripts/entrances.json` are approximate. Each path runs from a tagged OSM door or a marked fraction along a specific wall through optional longitude/latitude points to a junction or a fractional position along a specific sidewalk edge, measured from the first node. On refresh, recheck the door and sidewalk IDs, access, shape and stair information. The generator stops if an expected segment disappears, becomes one-way or an approach crosses the building interior.
 

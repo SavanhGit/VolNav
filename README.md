@@ -7,7 +7,8 @@ VolNav is a mobile-friendly campus map for the University of Tennessee, Knoxvill
 - **Building codes.** Search by the abbreviations on a class schedule, including `AYR` for Ayres Hall, `HBB` for Haslam Business and `LIB` for Hodges Library. Shared codes show multiple choices.
 - **Classroom search.** Look up a room like `HSS 103A` or `Ayres G003`. If a search matches several rooms, VolNav shows the choices alongside their building names.
 - **Spelling suggestions.** A mistyped building name like `hodgs` can bring up Hodges Library. Suggestions work offline and leave the choice to you.
-- **3D campus map.** VolNav opens in 3D with a one-tap switch to 2D. Matched UT Knoxville buildings stand out against a flat neighborhood map. Heights are approximate. On phones, building and route panels expand for details or shrink to show more of the map.
+- **3D campus map.** VolNav opens in 3D with a one-tap switch to 2D. The illustrated view highlights 99 UT Knoxville building footprints. Look for Ayres Hall’s clock tower, the terraces at Hodges Library and Neyland Stadium’s checkerboard end zones. Nearby city buildings stay flat. Heights and architectural details are approximate.
+- **Walking paths.** Warm tan paths stand out from gray roads. Zoom in to see marked stairs, striped crossings and footbridges. A bright orange line shows your walking preview. On phones, shrink the route panel to see more of the walk.
 - **Legend and filters.** See what each symbol means and combine categories like libraries and dining. Filters apply to map labels and search results.
 - **Saved places.** Keep frequently visited classrooms and buildings together on your device. Recent searches make it easy to return to a destination between classes.
 - **Offline access.** Once the campus data is cached, the map, directory and walking previews work without a connection. External university pages still require internet access.

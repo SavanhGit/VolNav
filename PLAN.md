@@ -19,6 +19,8 @@ Contributor annotations support 14 entrances across Hodges, Haslam Business and 
 ### Mobile map and search
 
 - [x] Open in 3D with a one-tap 2D switch. Extrude only the 99 distinct footprints matched to UTK destinations. Keep other buildings flat and use estimated heights for visual orientation.
+- [x] Illustrate the 99 matched footprints with contrasting roofs, directional shadows and window detail at closer zooms. Include custom geometry for Ayres Hall, Hodges Library, the Student Union, Haslam Business and Neyland Stadium.
+- [x] Distinguish pedestrian paths from roads in both themes and both views. Show mapped stairs, bridges and crossings in the legend. Keep the route and entrance markers legible over the models.
 - [x] Offer seven categories in the legend. Allow multiple selections, update search results and map labels together, and keep the starting point search independent.
 - [x] Keep search and Saved visible. Let students drag the building and route cards between compact, half-height and expanded views. Provide buttons and keyboard controls for the same actions. Keep search results under the search bar and retain the desktop sidebar.
 - [x] Measure the visible card height when framing the map. Keep both route endpoints visible in compact view. Test rotation and a simulated keyboard viewport change.
@@ -44,7 +46,8 @@ Contributor annotations support 14 entrances across Hodges, Haslam Business and 
 ### Release checks
 
 - [x] Run `npm test`, `npm run check`, `npm run build` and `npm run e2e`. Verify phone and desktop layouts, dark mode, reduced motion, bookmarks, offline search and offline walking previews.
-- [x] Benchmark the production export under mobile emulation. In one local 3D Chromium run at 390 × 844, 4× CPU slowdown, 10 Mbps download and 70 ms latency, the map container mounted in 1.46 s and the map finished drawing in 3.32 s. Opening the directory took 97 ms, five typed lookups took 7–78 ms and a first walking preview took 296 ms. These timings describe a single emulated run.
+- [x] Benchmark the production export under mobile emulation. In a baseline 3D Chromium run before adding the illustrated models at 390 × 844, 4× CPU slowdown, 10 Mbps download and 70 ms latency, the map container mounted in 1.46 s and the map finished drawing in 3.32 s. Opening the directory took 97 ms, five typed lookups took 7–78 ms and a first walking preview took 296 ms. These timings describe a single emulated run.
+- [x] Recheck the illustrated version under the same throttling settings. In one Chromium run the map container mounted in 1.51 s, the illustrated layer finished drawing at 4.28 s, and the first walking preview took 411 ms. Opening the directory took 68 ms and the five typed lookups took 8–36 ms. The model file adds 307 KiB. Check actual phone performance before treating these measurements as typical.
 - [ ] Check the performance targets below on a physical phone, including keyboard opening and rotation. Update coverage counts and student-facing limitations before merging into `main`, which deploys automatically to Cloudflare Workers. See [development notes](DEVELOPMENT.md).
 
 ## Version 1.0
