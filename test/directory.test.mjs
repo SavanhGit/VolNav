@@ -49,3 +49,90 @@ test("each building code returns its assigned building, including collisions", (
   assert.equal(findClassroom("ayrg003").room, "G003");
   assert.equal(search("HSS 103A")[0].room, "103A");
 });
+
+test("Hodges has six marked approaches and stairs at B only", () => {
+  const lib = search("LIB")[0].b;
+  assert.deepEqual(
+    lib.entrances.map(({ label, stairs, node }) => [
+      label,
+      stairs,
+      graph[node][2].length,
+    ]),
+    [
+      ["A", false, 2],
+      ["B", true, 3],
+      ["C", false, 1],
+    ],
+  );
+  const union = all.find((p) => p.id === "student-union");
+  for (const { node, label, stairs } of lib.entrances) {
+    assert.ok(lib.entries.includes(node));
+    const arrival = route(graph, union.entries, [node]);
+    const departure = route(graph, [node], union.entries);
+    assert.equal(arrival.endEntrance.label, label);
+    assert.equal(arrival.endEntrance.stairs, stairs);
+    assert.deepEqual(departure.startEntrance, arrival.endEntrance);
+    for (const neighbor of graph[node][2]) {
+      assert.ok(graph[neighbor][2].includes(node));
+    }
+  }
+});
+
+test("Haslam uses the four marked doors and the corrected stair approach", () => {
+  const hbb = search("HBB 102")[0].b;
+  assert.deepEqual(
+    hbb.entrances?.map((d) => d.label),
+    ["A", "B", "C", "D"],
+  );
+  const [a, b, c, d] = hbb.entrances;
+  assert.deepEqual(
+    hbb.entries,
+    hbb.entrances.map((e) => e.node).sort((l, r) => l - r),
+  );
+  assert.deepEqual(b.xy, [-83.9289908, 35.9555883]);
+  assert.ok(a.xy[0] > -83.9285172, "A is east of the crossed-out door");
+  assert.equal(a.stairsOnArrival, "down");
+  assert.equal(a.stairs, true);
+  assert.ok(c.xy[1] > hbb.xy[1] && d.xy[1] < hbb.xy[1]);
+  for (const door of [b, c, d]) assert.equal(door.stairs, null);
+  const union = all.find((place) => place.id === "student-union");
+  for (const door of hbb.entrances) {
+    const arrival = route(graph, union.entries, [door.node]);
+    const departure = route(graph, [door.node], union.entries);
+    assert.deepEqual(arrival.points.at(-1), door.xy);
+    assert.deepEqual(departure.points[0], door.xy);
+    assert.equal(arrival.endEntrance.label, door.label);
+    assert.deepEqual(arrival.endEntrance, departure.startEntrance);
+    assert.equal(graph[door.node][2].length, 1);
+  }
+});
+
+test("HSS keeps the bridge and lower sidewalk separate at the same wall", () => {
+  const hss = search("HSS 103A")[0].b;
+  assert.deepEqual(
+    hss.entrances?.map((e) => e.label),
+    ["A", "B", "C", "D", "E", "F", "G"],
+  );
+  const [bridge, lower] = hss.entrances.slice(-2);
+  assert.deepEqual(bridge.xy, lower.xy);
+  assert.notEqual(bridge.node, lower.node);
+  assert.notEqual(graph[bridge.node][2][0], graph[lower.node][2][0]);
+  assert.deepEqual(
+    graph[graph[bridge.node][2][0]].slice(0, 2),
+    [-83.9293618, 35.9537943],
+  );
+  const between = route(graph, [bridge.node], [lower.node]);
+  assert.ok(between === null || between.meters > 20);
+  const lib = search("LIB")[0].b;
+  for (const d of hss.entrances) {
+    assert.equal(
+      route(graph, lib.entries, [d.node]).endEntrance.label,
+      d.label,
+    );
+    assert.equal(
+      route(graph, [d.node], lib.entries).startEntrance.label,
+      d.label,
+    );
+    assert.equal(d.stairs, null);
+  }
+});

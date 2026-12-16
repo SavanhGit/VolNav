@@ -1,0 +1,128 @@
+{
+  "hodges": {
+    "reviewed": "2026-12-16",
+    "access": "Contributor-reported approaches. Door hours and access restrictions have not been field-checked.",
+    "source": "Contributor markup of docs/hodges-entrances.png, December 2026. Letters are VolNav references. Stairs apply to the immediate approach only.",
+    "doors": [
+      {
+        "osm": 14271616863,
+        "label": "A",
+        "side": "Melrose Avenue",
+        "stairs": false,
+        "paths": [
+          { "via": [[-83.92956749, 35.95556266], [-83.9295873, 35.95560147]], "edge": [8903276684, 12169337812], "fraction": 0.947 },
+          { "via": [[-83.92951629, 35.95557739]], "edge": [12521628756, 12523298460], "fraction": 0.859 }
+        ]
+      },
+      {
+        "osm": 14271616870,
+        "label": "B",
+        "side": "Volunteer Boulevard",
+        "stairs": true,
+        "paths": [
+          { "via": [[-83.92923551, 35.95505816]], "edge": [12512512863, 12521628758], "fraction": 0.561 },
+          { "via": [[-83.92925698, 35.95504745], [-83.92923551, 35.95500329]], "edge": [12512512864, 12512512865], "fraction": 0.67 },
+          { "via": [[-83.92928011, 35.95498456], [-83.92926359, 35.95493103], [-83.92926359, 35.95489088]], "node": 12512512868, "neighbor": 12512540280 }
+        ]
+      },
+      {
+        "osm": 14271616869,
+        "label": "C",
+        "side": "West side",
+        "stairs": false,
+        "paths": [
+          { "via": [], "edge": [12521628774, 12521628790], "fraction": 0.527 }
+        ]
+      }
+    ]
+  },
+  "haslam": {
+    "reviewed": "2026-12-16",
+    "source": "Contributor markup of docs/haslam-entrances.png. The corrected bridge-side A replaces OSM door 14271616862. B follows the existing Volunteer Boulevard spur. VolNav labels the north and south additions C and D.",
+    "access": "Stairs descend to A. Stair status is unknown at B, C and D. Door hours and access restrictions have not been field-checked.",
+    "doors": [
+      {
+        "wall": [12157980239, 12157980238],
+        "fraction": 0.75,
+        "label": "A",
+        "side": "Bridge side",
+        "stairs": true,
+        "stairsOnArrival": "down",
+        "paths": [
+          { "via": [[-83.928441164, 35.955550012], [-83.928402627, 35.955562502], [-83.928365191, 35.955585698], [-83.928334361, 35.955595512], [-83.928317845, 35.955568747]], "edge": [6439172730, 12522971454], "fraction": 0.3305 }
+        ]
+      },
+      {
+        "osm": 14271616867,
+        "label": "B",
+        "side": "Volunteer Boulevard",
+        "stairs": null,
+        "paths": [
+          { "via": [], "node": 6439172714, "neighbor": 6439172713 }
+        ]
+      },
+      {
+        "wall": [12157980216, 12157980215],
+        "fraction": 0.506,
+        "label": "C",
+        "side": "Stokely side",
+        "stairs": null,
+        "paths": [
+          { "via": [[-83.928952061, 35.955876537], [-83.928957566, 35.95589884]], "edge": [12521577760, 12521577761], "fraction": 0.173 }
+        ]
+      },
+      {
+        "wall": [12169337767, 12169337771],
+        "fraction": 0.59,
+        "label": "D",
+        "side": "Circular plaza",
+        "stairs": null,
+        "paths": [
+          { "via": [[-83.928696612, 35.955376936], [-83.928676793, 35.955359986]], "edge": [9868471925, 9868471935], "fraction": 0.36 }
+        ]
+      }
+    ]
+  },
+  "humanities": {
+    "reviewed": "2026-12-16",
+    "source": "Contributor markup of docs/hss-entrances.png, with a follow-up confirming two entrances at the west bridge, one on each level. VolNav letters run clockwise from the northwest end.",
+    "access": "F is reached by the bridge. G is directly below it on the lower sidewalk. Stair access, opening hours and restrictions remain unverified.",
+    "doors": [
+      {
+        "wall": [1674690579, 1674690762], "fraction": 0.464,
+        "label": "A", "side": "Northwest end", "stairs": null,
+        "paths": [{ "via": [[-83.929429029, 35.954035912]], "node": 12512561604, "neighbor": 12505487435 }]
+      },
+      {
+        "wall": [1674690762, 1674690212], "fraction": 0.189,
+        "label": "B", "side": "McClung Tower side", "stairs": null,
+        "paths": [{ "via": [], "edge": [12512561627, 12512561628], "fraction": 0.575 }]
+      },
+      {
+        "wall": [1674690762, 1674690212], "fraction": 0.757,
+        "label": "C", "side": "East walkway", "stairs": null,
+        "paths": [{ "via": [], "edge": [12512540460, 12512561644], "fraction": 0.314 }]
+      },
+      {
+        "wall": [1674690212, 1674690155], "fraction": 0.503,
+        "label": "D", "side": "Southeast end", "stairs": null,
+        "paths": [{ "via": [], "edge": [12512561659, 12522880011], "fraction": 0.514 }]
+      },
+      {
+        "wall": [1674690155, 1674690579], "fraction": 0.232,
+        "label": "E", "side": "Southwest walkway", "stairs": null,
+        "paths": [{ "via": [[-83.92893863, 35.953388422]], "edge": [12522880011, 14339082204], "fraction": 0.56 }]
+      },
+      {
+        "wall": [1674690155, 1674690579], "fraction": 0.7973,
+        "label": "F", "side": "Bridge level", "stairs": null,
+        "paths": [{ "via": [], "node": 12522880013, "neighbor": 12522880014 }]
+      },
+      {
+        "wall": [1674690155, 1674690579], "fraction": 0.7973,
+        "label": "G", "side": "Below the bridge", "stairs": null,
+        "paths": [{ "via": [], "edge": [12522880018, 12522880022], "fraction": 0.499 }]
+      }
+    ]
+  }
+}

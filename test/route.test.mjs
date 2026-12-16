@@ -21,3 +21,15 @@ test("unavailable entrances, disconnections and one-way paths stay unavailable",
   assert.equal(route(graph, [0], [4]), null);
   assert.equal(route(graph, [3], [0]), null);
 });
+
+test("a library door cannot act as a shortcut between two sidewalks", () => {
+  const door = { label: "B", stairs: true };
+  const paths = [
+    [0, 0, [1]],
+    [1, 0, [0, 2], door],
+    [2, 0, [1]],
+  ];
+  assert.equal(route(paths, [0], [2]), null);
+  assert.equal(route(paths, [0], [1]).endEntrance, door);
+  assert.equal(route(paths, [1], [2]).startEntrance, door);
+});

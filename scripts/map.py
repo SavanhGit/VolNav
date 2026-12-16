@@ -4,6 +4,8 @@ from pathlib import Path
 from collections import defaultdict
 from shapely.geometry import Polygon,shape,mapping,box
 from tempfile import TemporaryDirectory
+from approaches import connect_entrances
+from heights import building_height
 
 coords,points,ways=json.load(open(sys.argv[1]))
 points={int(k):v for k,v in points.items()}
@@ -52,9 +54,9 @@ for i,ns,t,complete in ways:
                 if t.get('oneway:foot')!='-1':adj[a].add(b)
                 if t.get('oneway:foot')!='yes':adj[b].add(a)
     if not complete or len(ns)<4 or ns[0]!=ns[-1]: continue
-    if 'building' in t:
+    if t.get('building') and t['building'] != 'no':
         footprints[i]=(Polygon(xy),ns,t)
-        add('building',poly(xy),osm=i)
+        add('building',poly(xy),osm=i,height=building_height(t))
     elif t.get('natural')=='water':add('water',poly(xy))
     elif t.get('leisure')=='pitch':add('pitch',poly(xy))
     elif t.get('landuse') in ('grass','forest','meadow','recreation_ground') or t.get('natural') in ('wood','grassland','scrub') or t.get('leisure') in ('park','garden','common','golf_course'):add('green',poly(xy))
@@ -68,11 +70,17 @@ for f in json.load(open(sys.argv[2]))['features']:
     if t.get('natural')=='water':add('water',mapping(g))
     elif t.get('building') or i==-21459078:
         footprints[i]=(g,[],t)
-        add('building',mapping(g),osm=i)
+        add('building',mapping(g),osm=i,height=building_height(t))
 for n,t in points.items():
     if t.get('natural')=='tree':add('tree',dict(type='Point',coordinates=coords[n]))
-idx={n:k for k,n in enumerate(sorted(adj))}
+original_nodes = sorted(adj)
+doors = connect_entrances(footprints, links, points, coords, adj, ok, add)
+# Append the review data so pre-existing graph indices stay stable.
+idx={n:k for k,n in enumerate(original_nodes + sorted(adj.keys() - set(original_nodes)))}
 graph=[[*coords[n],sorted(idx[j] for j in adj[n] if j in idx)] for n in idx]
+for group in doors.values():
+    for n, door in group.items():
+        graph[idx[n]].append(door)
 def place(i,category,slug=None):
     geom,ns,t=footprints[i]
     pt=geom.centroid
@@ -82,6 +90,11 @@ def place(i,category,slug=None):
     entrances=[idx[n] for n in ns if n in idx and points.get(n,{}).get('entrance') in ('yes','main') and ok(points[n])]
     address=' '.join(t.get('addr:'+k,'') for k in ('housenumber','street')).strip()
     data=dict(id=slug or 'osm-'+str(i),osm=i,category=category,xy=[round(pt.x,7),round(pt.y,7)],entries=sorted(set(entrances)),address=address)
+    reviewed = [dict(node=idx[n], xy=coords[n], **door) for n, door in doors.get(slug, {}).items()]
+    if reviewed:
+        # A new OSM doorway must be checked before it can join a reviewed set.
+        data['entries'] = sorted(door['node'] for door in reviewed)
+        data['entrances'] = reviewed
     if not slug:data.update(name=name,rooms={},aliases=[],source='https://www.openstreetmap.org/'+('way/' if i>0 else 'relation/')+str(abs(i)))
     return data
 places=[]

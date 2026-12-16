@@ -1,7 +1,7 @@
 export function distance(a, b) {
   return Math.hypot((a[0] - b[0]) * 90100, (a[1] - b[1]) * 111200);
 }
-// Nodes are [longitude, latitude, neighbor indices]. Only walkable edges are present.
+// Nodes are [longitude, latitude, neighbor indices, optional entrance details].
 export function route(graph, start, targets) {
   if (!targets.length || !start.length) return null;
   const goal = new Set(targets);
@@ -28,11 +28,21 @@ export function route(graph, start, targets) {
       }
     if (goal.has(node)) {
       const points = [];
-      for (let n = node; n !== null; n = prev.get(n))
+      let first = node;
+      for (let n = node; n !== null; n = prev.get(n)) {
         points.push(graph[n].slice(0, 2));
-      return { points: points.reverse(), meters: Math.round(cost.get(node)) };
+        first = n;
+      }
+      return {
+        points: points.reverse(),
+        meters: Math.round(cost.get(node)),
+        startEntrance: graph[first][3],
+        endEntrance: graph[node][3],
+      };
     }
     open.delete(node);
+    // Multiple approaches to a door do not imply a through path.
+    if (graph[node][3] && prev.get(node) !== null) continue;
     for (const neighbor of graph[node][2])
       add(
         neighbor,
