@@ -17,6 +17,9 @@ test("3D campus, multi-category legend and HSS bridge levels", async ({
     timeout: 15000,
   });
   await expect(canvas).toHaveAttribute("data-view", "3d");
+  await expect(canvas).toHaveAttribute("data-models", "illustrated", {
+    timeout: 12000,
+  });
   await page.screenshot({ path: info.outputPath("3d.png") });
   await button("Switch to 2D").click();
   await expect(canvas).toHaveAttribute("data-view", "2d");
@@ -99,4 +102,63 @@ test("switches the HSS departure between the bridge and lower entrances", async 
   ).toBeVisible();
   await departure.selectOption("");
   await expect(startDoor).toHaveText(shortestStart);
+});
+
+test("landmarks stay selectable in both views and work without the model file", async ({
+  page,
+}, info) => {
+  test.setTimeout(55000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const canvas = page.locator(".canvas");
+  const search = page.getByRole("textbox");
+  await expect(canvas).toHaveAttribute("data-models", "illustrated", {
+    timeout: 15000,
+  });
+  for (const [code, name, id] of [
+    ["AYR", "Ayres Hall", "ayres-hall"],
+    ["SSH", "Neyland Stadium", "osm--21459078"],
+  ]) {
+    await search.fill(code);
+    await search.press("Enter");
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+    await expect(canvas).toHaveAttribute("data-focused", id, {
+      timeout: 10000,
+    });
+    await page.screenshot({
+      path: info.outputPath(code + ".png"),
+      animations: "disabled",
+    });
+  }
+  await page.getByRole("button", { name: "Switch to 2D" }).click();
+  await expect(canvas).toHaveAttribute("data-view", "2d");
+  await expect(
+    page.getByRole("heading", { name: "Neyland Stadium", exact: true }),
+  ).toBeVisible();
+  const fallback = await page
+    .context()
+    .browser()!
+    .newPage({ serviceWorkers: "block", baseURL: info.project.use.baseURL });
+  try {
+    await fallback.route("**/architecture.bin", (route) => route.abort());
+    await fallback.goto("/");
+    await expect(fallback.locator(".canvas")).toHaveAttribute(
+      "data-ready",
+      "true",
+      { timeout: 15000 },
+    );
+    await expect(fallback.locator(".canvas")).toHaveAttribute(
+      "data-models",
+      "basic",
+    );
+    await fallback.getByRole("textbox").fill("AYR");
+    await fallback.getByRole("textbox").press("Enter");
+    await expect(
+      fallback.getByRole("heading", { name: "Ayres Hall", exact: true }),
+    ).toBeVisible();
+  } finally {
+    await fallback.close();
+  }
 });

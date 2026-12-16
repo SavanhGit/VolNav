@@ -6,6 +6,7 @@ from shapely.geometry import Polygon,shape,mapping,box
 from tempfile import TemporaryDirectory
 from approaches import connect_entrances
 from heights import building_height
+from architecture import build_models
 
 coords,points,ways,*raw_metadata=json.load(open(sys.argv[1]))
 relation_heights=raw_metadata[0] if raw_metadata else {}
@@ -97,6 +98,8 @@ def place(i,category,slug=None):
     entrances=[idx[n] for n in ns if n in idx and points.get(n,{}).get('entrance') in ('yes','main') and ok(points[n])]
     address=' '.join(t.get('addr:'+k,'') for k in ('housenumber','street')).strip()
     data=dict(id=slug or 'osm-'+str(i),osm=i,category=category,xy=[round(pt.x,7),round(pt.y,7)],entries=sorted(set(entrances)),address=address)
+    west, south, east, north = [round(x, 7) for x in geom.bounds]
+    data["bounds"] = [[west, south], [east, north]]
     reviewed = [dict(node=idx[n], xy=coords[n], **door) for n, door in doors.get(slug, {}).items()]
     if reviewed:
         # A new OSM doorway must be checked before it can join a reviewed set.
@@ -111,6 +114,7 @@ for b in directory:
     places.append(place(links[slug],cat,slug) if slug in links else dict(id=slug,category=cat,entries=[]))
 for cat,ids in extra.items():
     for i in ids:places.append(place(i,cat))
+build_models(footprints, places)
 for name,content in [('data/places.json',places),('public/paths.json',graph)]:
     Path(name).write_text(json.dumps(content,separators=(',',':'))+'\n')
 print(len(features),len(graph),len(places),[b['id'] for b in places if b['entries']])

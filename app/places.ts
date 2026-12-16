@@ -41,6 +41,7 @@ export type Place = {
   entries: number[];
   entrances?: (Entrance & { node: number; xy: [number, number] })[];
   osm?: number;
+  bounds?: [[number, number], [number, number]];
   xy?: [number, number];
   address?: string;
 };

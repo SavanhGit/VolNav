@@ -10,6 +10,7 @@ import type {
 } from "maplibre-gl";
 import { FileSource, PMTiles } from "pmtiles";
 import { LocateFixed, Minus, Plus, Compass } from "lucide-react";
+import { architecture, loadArchitecture } from "./architecture";
 import { landscape } from "./landscape";
 import campusPlaces from "../data/places.json";
 import { all } from "../src/directory.mjs";
@@ -128,6 +129,7 @@ function style(dark: boolean): StyleSpecification {
         "fill-extrusion-height": ["get", "height"],
         "fill-extrusion-color": color("#e5ded2", "#657076"),
         "fill-extrusion-opacity": 0.98,
+        "fill-extrusion-opacity-transition": { duration: 0, delay: 0 },
         "fill-extrusion-vertical-gradient": true,
       },
     },
@@ -302,9 +304,12 @@ export default function CampusMap({
   const doorMarkers = useRef<Marker[]>([]);
   const [map, setMap] = useState<MapGL>();
   const [threeD, setThreeD] = useState(true);
-  const current3D = useRef(threeD);
-  current3D.current = threeD;
-  const pitch = threeD ? (selected ? 22 : 43) : 0;
+  const modelView = useRef<{ enabled: boolean; selected?: number }>({
+    enabled: true,
+  });
+  modelView.current.enabled = threeD;
+  modelView.current.selected = selected?.osm;
+  const pitch = threeD ? (walk ? 22 : selected ? 33 : 47) : 0;
   const [error, setError] = useState(false);
   const select = useRef(choose);
   select.current = choose;
@@ -312,7 +317,9 @@ export default function CampusMap({
   useEffect(() => {
     let instance: MapGL | undefined,
       disposed = false;
+    const abort = new AbortController();
     async function mount() {
+      const models = loadArchitecture(abort.signal).catch(() => undefined);
       const [gl, blob, images] = await Promise.all([
         import("maplibre-gl"),
         fetch("/campus.pmtiles").then((r) => {
@@ -337,7 +344,7 @@ export default function CampusMap({
           center: centre,
           zoom: innerWidth < 600 ? 15.5 : 16,
         }),
-        pitch: current3D.current ? 43 : 0,
+        pitch: modelView.current.enabled ? 47 : 0,
         minZoom: 13,
         maxZoom: 19,
         maxBounds: [
@@ -357,7 +364,27 @@ export default function CampusMap({
         if (!disposed) m.getContainer().dataset.ready = "true";
       });
       m.on("load", () => {
-        if (!disposed) setMap(m);
+        if (disposed) return;
+        setMap(m);
+        const canvas = m.getContainer();
+        canvas.dataset.models = "basic";
+        void models.then((model) => {
+          if (disposed || !model) return;
+          try {
+            m.addLayer(
+              architecture(model, modelView.current, dark),
+              "streetNames",
+            );
+          } catch {
+            // A rejected shader must leave the regular footprint map usable.
+            if (m.getLayer("architecture")) m.removeLayer("architecture");
+            return;
+          }
+          m.setPaintProperty("buildings-3d", "fill-extrusion-opacity", 0);
+          m.once("idle", () => {
+            if (!disposed) canvas.dataset.models = "illustrated";
+          });
+        });
       });
       m.on("click", (e) => {
         if (!m.getLayer("labels")) return;
@@ -391,6 +418,7 @@ export default function CampusMap({
     });
     return () => {
       disposed = true;
+      abort.abort();
       if (instance) {
         view.current = {
           center: instance.getCenter().toArray(),
@@ -521,10 +549,14 @@ export default function CampusMap({
     const canvas = map.getContainer();
     const sheet = canvas.parentElement?.querySelector<HTMLElement>(".sheet");
     if (!sheet) return;
-    const points = walk?.points ?? selected.entrances?.map((door) => door.xy);
+    const points =
+      walk?.points ??
+      selected.bounds ??
+      selected.entrances?.map((door) => door.xy);
     const center = selected.xy;
     const ready = () => {
-      canvas.dataset.route = "ready";
+      if (walk) canvas.dataset.route = "ready";
+      else canvas.dataset.focused = selected.id;
     };
     const frame = (animate: boolean) => {
       const mobile = canvas.clientWidth < 700;
@@ -532,7 +564,7 @@ export default function CampusMap({
       const visible = canvas.clientHeight - (mobile ? height : 0);
       // Keep the current viewpoint while the expanded sheet covers most of the map.
       if (visible < 155) return;
-      const margin = walk ? 27 : 48;
+      const margin = walk ? 27 : selected.entrances ? 42 : 29;
       const padding = mobile
         ? {
             top: Math.min(112, visible * 0.53),
@@ -548,11 +580,9 @@ export default function CampusMap({
       if (points?.length) {
         const x = points.map((p) => p[0]),
           y = points.map((p) => p[1]);
-        if (walk) {
-          canvas.dataset.route = "pending";
-          map.off("idle", ready);
-          map.once("idle", ready);
-        }
+        if (walk) canvas.dataset.route = "pending";
+        map.off("idle", ready);
+        map.once("idle", ready);
         map.fitBounds(
           [
             [Math.min(...x), Math.min(...y)],
@@ -560,7 +590,7 @@ export default function CampusMap({
           ],
           {
             padding,
-            maxZoom: walk ? 17 : 17.55,
+            maxZoom: walk ? 17 : selected.entrances ? 17.55 : 17.85,
             pitch,
             duration,
             linear: true,
@@ -605,6 +635,7 @@ export default function CampusMap({
       window.clearTimeout(timer);
       map.off("idle", ready);
       delete canvas.dataset.route;
+      delete canvas.dataset.focused;
     };
   }, [map, selected, walk, panelKey, pitch]);
   useEffect(() => {
@@ -644,7 +675,7 @@ export default function CampusMap({
               center: [-83.933, 35.953],
               zoom: 14.6,
               bearing: 0,
-              pitch: threeD ? 43 : 0,
+              pitch: threeD ? 47 : 0,
             });
           }}
         >

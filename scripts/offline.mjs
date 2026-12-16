@@ -5,6 +5,7 @@ const assets = [
   "/icon.svg",
   "/paths.json",
   "/campus.pmtiles",
+  "/architecture.bin",
   ...readdirSync("out/_next/static", { recursive: true })
     .filter((p) => /\.(js|css|woff2|webmanifest)$/.test(p))
     .map((p) => "/_next/static/" + p.replaceAll("\\", "/")),

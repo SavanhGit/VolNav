@@ -53,6 +53,11 @@ test("search, bookmark, draw a route, and reload offline", async ({
   await expect(page.locator(".maplibregl-ctrl-scale")).toBeVisible({
     timeout: 12000,
   });
+  await expect(page.locator(".canvas")).toHaveAttribute(
+    "data-models",
+    "illustrated",
+    { timeout: 15000 },
+  );
   await search.fill("Haslam102");
   await expect(page.locator(".row")).toHaveCount(1);
   expect(errors).toEqual([]);
